@@ -1,6 +1,6 @@
 # OpenCraft
 
-OpenCraft is an original, open-source voxel sandbox project written in Java. The desktop prototype shows one 16 × 16 × 16 chunk from above, with a three-slot hotbar for editing the surface. Edits last until you generate another chunk or close the preview.
+OpenCraft is an original, open-source voxel sandbox written in Java. Explore a seeded 3D world on foot, jump up hills, and place or remove blocks. Moss covers the hills, and trees grow with bark, cut wood, and leaf textures.
 
 ## Build and run
 
@@ -11,14 +11,28 @@ mvn verify
 java -jar target/opencraft-0.1.0-SNAPSHOT.jar --preview
 ```
 
-Use **1–3** or click a hotbar slot to select a material. Left-click a column to add a block and right-click to remove its top block. Press **T** to switch between textures and flat colors, or **N** to generate a new random seed. The current seed is shown at the top.
+Click the world or press **Enter** to start exploring.
 
-## Check terrain without textures
+| Control | Action |
+| --- | --- |
+| Mouse or arrow keys | Look around |
+| W / A / S / D | Move forward, left, backward, or right |
+| Space | Jump |
+| Left click | Place the selected block against the face under the crosshair |
+| Right click | Remove the block under the crosshair |
+| 1–5 or mouse wheel | Select moss, soil, stone, log, or leaves |
+| Esc | Release the mouse and pause. You can click hotbar slots while paused |
+| T | Toggle textures and flat colors |
+| N | Start a new world with a random seed and clear the current edits |
+
+Terrain generates in 16 × 16 chunks as you travel in any horizontal direction. The world is 16 blocks high. Distant chunks unload, and revisiting a location restores its terrain, trees, and your edits. Edits last until you change seeds or close the game.
+
+## Seeds and terminal heightmaps
 
 Every launch without a seed picks a random one. Pass the displayed seed to reproduce the original terrain.
 
 ```sh
-# Desktop preview with flat colors and a specific seed
+# Desktop world with flat colors and a specific seed
 java -jar target/opencraft-0.1.0-SNAPSHOT.jar --preview --flat 42
 
 # Terminal heightmap with a random seed, no desktop required
@@ -28,7 +42,7 @@ java -jar target/opencraft-0.1.0-SNAPSHOT.jar
 java -jar target/opencraft-0.1.0-SNAPSHOT.jar 42
 ```
 
-The terminal heightmap prints one row per Z coordinate and one digit per X coordinate. Each hexadecimal digit gives the Y coordinate of the highest solid block.
+The terminal prints the chunk at the origin, one row per Z coordinate and one digit per X coordinate. Each hexadecimal digit gives the Y coordinate of the highest solid block, including tree canopies.
 
 ## Project layout
 
@@ -36,8 +50,8 @@ The terminal heightmap prints one row per Z coordinate and one digit per X coord
 | --- | --- |
 | `src/main/java/org/opencraft/OpenCraft.java` | Entry point and terminal heightmap |
 | `src/main/java/org/opencraft/block/` | Block materials |
-| `src/main/java/org/opencraft/world/` | Chunk storage and seeded terrain generation |
-| `src/main/java/org/opencraft/client/` | Desktop terrain preview and hotbar |
+| `src/main/java/org/opencraft/world/` | Chunk storage, seeded terrain, trees, and edits |
+| `src/main/java/org/opencraft/client/` | Desktop renderer, first-person controls, and hotbar |
 | `src/main/resources/textures/` | Original 16 × 16 block textures |
 | `.github/workflows/build.yml` | Build and launch check on GitHub Actions |
 
