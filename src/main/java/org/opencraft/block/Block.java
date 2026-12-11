@@ -5,5 +5,7 @@ public enum Block {
     AIR,
     STONE,
     SOIL,
-    MOSS
+    MOSS,
+    LOG,
+    LEAVES
 }
