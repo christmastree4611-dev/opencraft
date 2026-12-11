@@ -22,6 +22,16 @@ public final class Chunk {
         blocks[index(x, y, z)] = Objects.requireNonNull(block, "block");
     }
 
+    /** Returns the highest occupied Y coordinate, or -1 for an empty column. */
+    public int surfaceHeight(int x, int z) {
+        for (int y = SIZE - 1; y >= 0; y--) {
+            if (getBlock(x, y, z) != Block.AIR) {
+                return y;
+            }
+        }
+        return -1;
+    }
+
     private static int index(int x, int y, int z) {
         Objects.checkIndex(x, SIZE);
         Objects.checkIndex(y, SIZE);
